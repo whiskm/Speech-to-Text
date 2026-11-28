@@ -132,7 +132,8 @@ export class MicRecorder {
       levelN++;
       if (levelN >= 2) {
         const db = 10 * Math.log10(levelAcc / levelN + 1e-12);
-        this.opts.onLevel(Math.max(0, Math.min(1, (db + 60) / 45)));
+        // -70 dBFS (a distant voice on iPhone) still moves the circle a little.
+        this.opts.onLevel(Math.max(0, Math.min(1, (db + 70) / 50)));
         levelAcc = 0;
         levelN = 0;
       }

@@ -6,7 +6,12 @@ export type ProviderId = 'deepseek' | 'openai' | 'openrouter' | 'custom';
 
 export interface Settings {
   lang: Lang;
-  noiseSuppression: boolean;
+  /**
+   * The browser's own noise filter. It is tuned for a voice next to the phone and
+   * removes a distant lecturer together with the noise, so it is off by default.
+   * The old key `noiseSuppression` defaulted to on and is no longer read.
+   */
+  phoneFilter: boolean;
   hideHall: boolean;
   autoAi: boolean;
   provider: ProviderId;
@@ -31,7 +36,7 @@ export const PROVIDERS: Record<ProviderId, { label: string; baseUrl: string; mod
 
 export const DEFAULT_SETTINGS: Settings = {
   lang: 'auto',
-  noiseSuppression: true,
+  phoneFilter: false,
   hideHall: true,
   autoAi: true,
   provider: 'deepseek',

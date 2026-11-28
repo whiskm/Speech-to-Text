@@ -105,10 +105,10 @@ export function Recording() {
               {SCENARIO_LABEL[rec.scenario]} · {LANG_LABEL[rec.lang]}
             </span>
           )}
-          {settings?.noiseSuppression && (
+          {settings?.phoneFilter && (
             <span className="chip">
               <span style={{ width: 6, height: 6, borderRadius: 3, background: 'var(--accent)' }} />
-              Шумоподавление
+              Фильтр шума телефона
             </span>
           )}
           {!!rec?.marks.length && <span className="chip">Отметки: {rec.marks.length}</span>}
@@ -150,7 +150,7 @@ export function Recording() {
 
       <div className="subtitles" aria-live="polite">
         {lines.length === 0 && (
-          <p className="sys">{online ? 'Текст появляется кусками по 10–25 секунд.' : 'Нет сети. Звук сохраняется, текст появится позже.'}</p>
+          <p className="sys">{online ? 'Текст появляется кусками по 10–30 секунд.' : 'Нет сети. Звук сохраняется, текст появится позже.'}</p>
         )}
         {lines.map((s, i) => (
           <p key={s.id} style={{ opacity: [0.28, 0.6, 1][i + 3 - lines.length] }}>

@@ -130,7 +130,7 @@ class Session {
     const recordId = rec.id;
 
     this.recorder = await MicRecorder.start({
-      noiseSuppression: settings.noiseSuppression,
+      noiseSuppression: settings.phoneFilter,
       onLevel: (v) => this.levelSubs.forEach((fn) => fn(v)),
       onSegment: (seg) => this.saveSegment(recordId, seg),
       onPart: (blob) => {
