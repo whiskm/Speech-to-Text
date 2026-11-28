@@ -168,10 +168,10 @@ export function Settings({ anchor }: { anchor?: string }) {
           <div className="card">
             <label className="row" htmlFor="sw-noise" style={{ cursor: 'pointer' }}>
               <span className="row-main">
-                <span className="row-title">Шумоподавление</span>
-                <span className="row-sub">Глушит гул, шаги и стук до распознавания</span>
+                <span className="row-title">Фильтр шума телефона</span>
+                <span className="row-sub">Только для речи у самого телефона. Дальний голос лектора фильтр глушит вместе с шумом</span>
               </span>
-              <Switch id="sw-noise" checked={s.noiseSuppression} onChange={(v) => set({ noiseSuppression: v })} />
+              <Switch id="sw-noise" checked={s.phoneFilter} onChange={(v) => set({ phoneFilter: v })} />
             </label>
             <label className="row" htmlFor="sw-hall" style={{ cursor: 'pointer' }}>
               <span className="row-main">
